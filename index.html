@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Suvanda</title>
+<meta name="claude:search" content="Animated showcase website for Suvanda, a Sri Lankan spice, dried fruit and dried vegetable brand. A clear zip lock bag tears open, flips and shows twelve products as you scroll. Includes a drying slider, product cards, a page of all products with an enquiry list, and WhatsApp buttons. Bright yellow, pink, crimson and mint.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@700;800&family=Yaldevi:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="images/bag-pepper.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="waiting">
+<a class="skip" href="#products">Skip to products</a>
+
+<!-- Opening screen -->
+<div id="intro" aria-hidden="true"><div class="disc"></div><svg viewBox="-100 -100 200 110"><path class="ray" d="M-5-50H5L11-84H-11Z" transform="rotate(-90.0)"/><path class="ray" d="M-5-50H5L11-72H-11Z" transform="rotate(-67.5)"/><path class="ray" d="M-5-50H5L11-84H-11Z" transform="rotate(-45.0)"/><path class="ray" d="M-5-50H5L11-72H-11Z" transform="rotate(-22.5)"/><path class="ray" d="M-5-50H5L11-84H-11Z" transform="rotate(0.0)"/><path class="ray" d="M-5-50H5L11-72H-11Z" transform="rotate(22.5)"/><path class="ray" d="M-5-50H5L11-84H-11Z" transform="rotate(45.0)"/><path class="ray" d="M-5-50H5L11-72H-11Z" transform="rotate(67.5)"/><path class="ray" d="M-5-50H5L11-84H-11Z" transform="rotate(90.0)"/><path class="half" d="M-40 0A40 40 0 0 1 40 0Z"/></svg><p>Suvanda <span lang="si">සුවඳ</span></p></div>
+<noscript><style>#intro{display:none}</style></noscript>
+
+<!-- Fixed layers: colour, giant words, bag -->
+<div id="bg" aria-hidden="true"><div id="burst"></div><i></i></div>
+<div id="words" aria-hidden="true"><b>Suvanda</b><b>Spices</b><b>Fruits</b><b>Veggies</b><b>Ayubowan</b></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header id="top">
+  <a class="logo" href="#home">Suvanda <span lang="si">සුවඳ</span></a>
+  <nav aria-label="Main"><a href="#spices">Harvest</a><a href="#drying">Drying</a><a href="#products">Products</a></nav>
+  <a class="btn" data-wa="Hello Suvanda, I would like to know more about your products.">WhatsApp us</a>
+</header>
+
+<main id="main">
+  <section class="hero" id="home" data-stage data-tone="dark">
+    <div class="hero-in">
+      <h1>Ceylon spices, dried fruits and dried vegetables</h1>
+      <div class="hero-side">
+        <p>Suvanda means fragrance in Sinhala. Scroll to fill the bag.</p>
+        <div class="hero-act"><a class="btn" href="#shop">See all products</a><button class="btn line" id="spin">Flip the bag</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="harvest" id="spices" data-stage data-tone="dark"><div class="pin">
+    <div class="say"><h2>Whole spices, kept whole</h2><p>Quills, pods, buds and berries. Grind them when you cook and the smell fills the kitchen.</p></div>
+    <ul data-list="spice"></ul>
+  </div></section>
+
+  <section class="harvest" id="fruits" data-stage data-tone="light"><div class="pin">
+    <div class="say"><h2>Fruit with the water taken out</h2><p>Sliced ripe, then dried until chewy. The sweetness stays and gets stronger.</p></div>
+    <ul data-list="fruit"></ul>
+  </div></section>
+
+  <section class="harvest" id="veg" data-stage data-tone="dark"><div class="pin">
+    <div class="say"><h2>Vegetables ready for the pot</h2><p>Washed, cut and dried. Drop them into a curry or soup and they soften again.</p></div>
+    <ul data-list="veg"></ul>
+  </div></section>
+
+  <section class="drying" id="drying" data-tone="light">
+    <div class="dry-in">
+      <canvas id="ring" role="img" aria-label="Pineapple rings on a woven tray that shrink and turn golden brown as they dry"></canvas>
+      <div>
+        <h2>Watch a kilo of pineapple dry</h2>
+        <p class="weight"><strong id="grams">1000 g</strong><span id="water">86% water</span></p>
+        <label for="dry">Drag from fresh to dried</label>
+        <input id="dry" type="range" min="0" max="100" value="0">
+        <div class="ends"><span>Fresh</span><span>Dried</span></div>
+        <p class="note">Estimate: fresh pineapple is about 86% water, and about 18% is left after drying.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="products" id="products" data-tone="dark">
+    <div class="p-head">
+      <h2>Pick a bag</h2>
+      <div class="filters" role="group" aria-label="Filter products">
+        <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="spice">Spices</button><button aria-pressed="false" data-f="fruit">Fruits</button><button aria-pressed="false" data-f="veg">Vegetables</button>
+      </div>
+      <a class="btn see-all" href="#shop">View all products</a>
+      <div class="arrows"><button id="prev" aria-label="Previous products">&#8592;</button><button id="next" aria-label="Next products">&#8594;</button></div>
+    </div>
+    <div id="rail" class="rail" tabindex="0" aria-label="Products"></div>
+    <p class="note">Sample products and bag images. Replace them with the real range.</p>
+  </section>
+
+  <section class="order" id="order" data-stage data-tone="dark">
+    <div class="order-in">
+      <h2>Order in one chat</h2>
+      <ol><li>Choose the bags you like.</li><li>Send us their names on WhatsApp.</li><li>We reply with price and delivery.</li></ol>
+      <a class="btn big" data-wa="Hello Suvanda, I would like to place an order.">Start a WhatsApp chat</a>
+    </div>
+  </section>
+</main>
+
+<footer id="foot">
+  <p class="logo">Suvanda <span lang="si">සුවඳ</span></p>
+  <nav aria-label="Footer"><a href="#spices">Spices</a><a href="#fruits">Fruits</a><a href="#veg">Vegetables</a><a href="#shop">All products</a><a href="#order">Order</a></nav>
+  <p>Colombo, Sri Lanka</p>
+</footer>
+
+<!-- Products page, opened with #shop -->
+<div id="shop" hidden>
+  <header class="shop-top"><a class="logo" href="#home">Suvanda <span lang="si">සුවඳ</span></a><a class="btn" href="#products">Back to home page</a></header>
+  <div class="shop-hero">
+    <h2 id="shop-title" tabindex="-1">All products</h2>
+    <p>Add the bags you like to your list, then send it to us in one WhatsApp message.</p>
+    <div class="filters" role="group" aria-label="Filter products"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="spice">Spices</button><button aria-pressed="false" data-f="fruit">Fruits</button><button aria-pressed="false" data-f="veg">Vegetables</button></div>
+  </div>
+  <div id="shop-list"></div>
+  <p class="note shop-note">Sample products and bag images. Replace them with the real range.</p>
+</div>
+<div id="pick-bar"><p><strong id="pick-count" aria-live="polite"></strong><span id="pick-names"></span></p><button class="btn line" id="pick-clear">Clear</button><a class="btn" id="pick-send">Send list on WhatsApp</a></div>
+
+<div id="detail" role="dialog" aria-modal="true" aria-labelledby="d-name" hidden>
+  <button class="btn" id="d-close">Close</button>
+  <div class="d-pic" id="d-pic"></div>
+  <div class="d-text">
+    <h2 id="d-name"></h2><p id="d-si" lang="si"></p><p id="d-about"></p>
+    <h3>Good in</h3><ul id="d-uses"></ul>
+    <div class="d-act"><a class="btn big" id="d-wa">Ask on WhatsApp</a><button class="btn line" id="d-pick" data-pick="">Add to my list</button><button class="btn line" id="d-next">Next bag</button></div>
+  </div>
+</div>
+<div id="pill" aria-hidden="true">Open the bag</div>
+<canvas id="powder" aria-hidden="true"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
